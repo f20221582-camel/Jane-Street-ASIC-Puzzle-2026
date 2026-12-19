@@ -122,6 +122,15 @@ python3 bmc.py puzzle_nets.pkl --K 128 --succ success --inputs I --hold enable
 
 Takes about 3 seconds. Prints the input bits, verifies them against the simulator, and decodes the output bytes.
 
+## Tests
+
+```bash
+pip install -r requirements.txt
+python3 -m pytest tests
+```
+
+About 10 seconds. They run the extraction on `puzzle.gds`, check the numbers below, check each inverting gate against its non-inverting partner, and confirm that the published input unlocks the message. They also check the shortest solution: the solver finds nothing in 122 cycles and an answer in 123.
+
 ## You'll need the warm-up files
 
 The `warmup/` folder from Jane Street's original repo isn't included here. Every stage was validated against it, and I'd strongly recommend doing the same if you're rerunning any of this:
